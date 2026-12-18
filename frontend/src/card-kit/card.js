@@ -641,9 +641,9 @@ export async function renderCard({
   /* Site copy only (not in the original kit): no gap when there is no line. */
   if (brand.site) {
     ctx.fillStyle = TEXT
-    ctx.font = microBold(44)
+    ctx.font = microBold(34)
     ctx.fillText(brand.site, w / 2, y)
-    y -= 58
+    y -= 56
   } else {
     y -= 14
   }

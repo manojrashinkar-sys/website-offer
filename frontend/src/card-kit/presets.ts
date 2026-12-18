@@ -43,8 +43,8 @@ const ON_LIGHT = [['#8A5F10', '#6B4808'], ['#A33D58', '#7E2740'], ['#1F7450', '#
 export const brandFor = (colour: number, light = false) => ({
   id: 'web-services',
   name: 'Web Services',
-  // The QR code carries the address, so it is not printed as text.
-  site: '',
+  // Printed under the sender's name; the QR code opens the same address.
+  site: 'webservices.manojrashinkar.com',
   url: 'https://webservices.manojrashinkar.com',
   social: '',
   logo: { src: `data:image/svg+xml,${encodeURIComponent(mark)}`, width: 84, height: 84, onDarkOnly: false },
