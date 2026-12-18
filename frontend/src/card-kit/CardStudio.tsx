@@ -4,7 +4,7 @@ import { getLang } from '../i18n/core';
 import {
   canShareFiles, cardFileName, decodeImageFile, DESIGNS, downloadCard, renderCard, shareCard, STORY, type Crop,
 } from './card.js';
-import { brandFor, COLOURS, OCCASIONS, type Lang } from './presets';
+import { brandFor, COLOURS, FESTIVALS, festivalGreeting, OCCASIONS, type Lang } from './presets';
 import './card-studio.css';
 
 const LANGS: [Lang, string][] = [['en', 'English'], ['mr', 'मराठी'], ['hi', 'हिन्दी']];
@@ -34,6 +34,8 @@ function placeholder(): HTMLCanvasElement {
 export default function CardStudio({ placement }: { placement: string }) {
   const [photo, setPhoto] = useState<CanvasImageSource | null>(null);
   const [occasion, setOccasion] = useState(OCCASIONS[0].id);
+  const [festival, setFestival] = useState('');
+  const [otherFestival, setOtherFestival] = useState('');
   const [lang, setLang] = useState<Lang>(getLang);
   const [design, setDesign] = useState(DESIGNS[0].id);
   const [colour, setColour] = useState(0);
@@ -57,14 +59,17 @@ export default function CardStudio({ placement }: { placement: string }) {
     blank.current ??= placeholder();
     // Drawn aside first: a slow first draw must never land on top of a newer one.
     const aside = document.createElement('canvas');
+    const brand = brandFor(colour, DESIGNS.some((item) => item.id === design && item.light));
+    const line = { ...brand.occasions.festival[lang], greet: festivalGreeting(otherFestival, festival, lang) };
     renderCard({
-      photo: photo ?? blank.current, canvas: aside, brand: brandFor(colour, DESIGNS.some((item) => item.id === design && item.light)),
+      photo: photo ?? blank.current, canvas: aside,
+      brand: { ...brand, occasions: { ...brand.occasions, festival: { ...brand.occasions.festival, [lang]: line } } },
       occasion, lang, name, from, design, transform: crop, size: STORY,
     }).then(() => {
       if (mine !== latest.current) return;
       target.getContext('2d')?.drawImage(aside, 0, 0);
     }).catch(() => { if (mine === latest.current) setError('The card could not be drawn. Please try again.'); });
-  }, [photo, occasion, lang, design, colour, name, from, crop]);
+  }, [photo, occasion, festival, otherFestival, lang, design, colour, name, from, crop]);
 
   const pick = async (event: ChangeEvent<HTMLInputElement>) => {
     const chosen = event.target.files?.[0];
@@ -132,6 +137,13 @@ export default function CardStudio({ placement }: { placement: string }) {
 
         <div className="ck-form">
           {choices('Occasion', OCCASIONS.map((item) => [item.id, item.label]), occasion, setOccasion)}
+          {occasion === 'festival' && (
+            <>
+              {choices('Which festival?', FESTIVALS.map((item) => [item.id, item.label]), otherFestival.trim() ? '' : festival, (value) => { setFestival(value); setOtherFestival(''); })}
+              <label htmlFor={`${id}-festival`}>Another festival</label>
+              <input id={`${id}-festival`} type="text" maxLength={36} placeholder="Type its name, such as Navratri" value={otherFestival} onChange={(e) => setOtherFestival(e.target.value)} />
+            </>
+          )}
           {choices('Language', LANGS, lang, (value) => setLang(value as Lang))}
           {choices('Design', DESIGNS.map((item) => [item.id, item.label]), design, setDesign)}
           <div role="group" aria-label="Colour">

@@ -5,7 +5,7 @@
 export type Lang = 'en' | 'mr' | 'hi';
 
 const copy = (en: string, mr: string, hi: string) => {
-  const line = (greet: string, scan: string, fromLabel: string) => ({ greet, fromLabel, from: 'Web Services - Manoj Rashinkar Venture', credit: 'Made with Web Services', scan });
+  const line = (greet: string, scan: string, fromLabel: string) => ({ greet, fromLabel, from: 'Manoj Rashinkar Venture', credit: 'Made with Web Services', scan });
   return { en: line(en, 'SCAN TO VISIT', 'From'), mr: line(mr, 'स्कॅन करा', 'शुभेच्छुक'), hi: line(hi, 'स्कैन करें', 'शुभेच्छुक') };
 };
 
@@ -24,6 +24,28 @@ const occasions = {
   opening: copy('GRAND OPENING', 'भव्य शुभारंभ', 'भव्य शुभारंभ'),
   thanks: copy('THANK YOU', 'मनःपूर्वक धन्यवाद', 'हार्दिक धन्यवाद'),
 };
+
+/** Written out in full: a Marathi name changes its ending in a greeting. */
+export const FESTIVALS: { id: string; label: string; greet: Record<Lang, string> }[] = [
+  { id: 'diwali', label: 'Diwali', greet: { en: 'HAPPY DIWALI', mr: 'दिवाळीच्या हार्दिक शुभेच्छा', hi: 'दीपावली की हार्दिक शुभकामनाएँ' } },
+  { id: 'ganesh', label: 'Ganesh Chaturthi', greet: { en: 'HAPPY GANESH CHATURTHI', mr: 'गणेश चतुर्थीच्या हार्दिक शुभेच्छा', hi: 'गणेश चतुर्थी की हार्दिक शुभकामनाएँ' } },
+  { id: 'padwa', label: 'Gudi Padwa', greet: { en: 'HAPPY GUDI PADWA', mr: 'गुढीपाडव्याच्या हार्दिक शुभेच्छा', hi: 'गुड़ी पड़वा की हार्दिक शुभकामनाएँ' } },
+  { id: 'dasara', label: 'Dasara', greet: { en: 'HAPPY DUSSEHRA', mr: 'दसऱ्याच्या हार्दिक शुभेच्छा', hi: 'दशहरे की हार्दिक शुभकामनाएँ' } },
+  { id: 'holi', label: 'Holi', greet: { en: 'HAPPY HOLI', mr: 'होळीच्या हार्दिक शुभेच्छा', hi: 'होली की हार्दिक शुभकामनाएँ' } },
+  { id: 'eid', label: 'Eid', greet: { en: 'EID MUBARAK', mr: 'ईद मुबारक', hi: 'ईद मुबारक' } },
+  { id: 'christmas', label: 'Christmas', greet: { en: 'MERRY CHRISTMAS', mr: 'नाताळच्या हार्दिक शुभेच्छा', hi: 'क्रिसमस की हार्दिक शुभकामनाएँ' } },
+  { id: 'newyear', label: 'New Year', greet: { en: 'HAPPY NEW YEAR', mr: 'नवीन वर्षाच्या हार्दिक शुभेच्छा', hi: 'नव वर्ष की हार्दिक शुभकामनाएँ' } },
+];
+
+/** The festival line: a typed name first, then the chosen one, then a general greeting. */
+export function festivalGreeting(typed: string, chosen: string, lang: Lang): string {
+  const name = typed.trim();
+  if (!name) return FESTIVALS.find((item) => item.id === chosen)?.greet[lang] ?? occasions.festival[lang].greet;
+  // Somebody who types the whole greeting gets exactly that.
+  if (/happy|merry|mubarak|greeting|wish|शुभ|मुबारक/i.test(name)) return lang === 'en' ? name.toUpperCase() : name;
+  if (lang === 'en') return `HAPPY ${name.toUpperCase()}`;
+  return lang === 'mr' ? `${name} निमित्त हार्दिक शुभेच्छा` : `${name} की हार्दिक शुभकामनाएँ`;
+}
 
 const shade = (ink: string, inkSoft: string, accent: string, accentDeep: string, accentLight: string, accentDark: string, lightGround: string) =>
   ({ ink, inkSoft, accent, accentDeep, accentLight, accentDark, paper: '#FAFAF8', lightGround });

@@ -664,7 +664,7 @@ export async function renderCard({
     ctx.fillText(from.trim(), w / 2, y)
     y -= fromSize + 30
   } else if (c.from) {
-    const size = fitText(ctx, c.from, w - PAD * 2, 48, disp)
+    const size = fitText(ctx, c.from, w - PAD * 2, 56, disp)
     ctx.font = disp(size)
     ctx.fillStyle = metal(y - size, y + 8)
     ctx.fillText(c.from, w / 2, y)
