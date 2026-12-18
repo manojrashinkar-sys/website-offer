@@ -3,11 +3,14 @@ import { submitEnquiry, type EnquiryResult } from '../api/enquiry';
 import type { ApiError } from '../api/client';
 import { trackEvent } from '../analytics';
 import { config } from '../config';
-import { categoryOptions } from '../content/pageContent';
+import { categoryOptions } from '../content/planContent';
 import { generalEnquiryMessage, whatsappLink } from '../utils/whatsapp';
 import { isValidEmail, isValidIndianMobile, isValidUrl, normaliseMobile } from '../utils/validation';
 
 interface Props {
+  heading: string;
+  lead: string;
+  note: string;
   onSuccess: (
     result: EnquiryResult,
     applicant: { name: string; businessName: string; category: string; city: string },
@@ -32,11 +35,17 @@ const initialForm = {
 type FormData = typeof initialForm;
 type Errors = Partial<Record<keyof FormData, string>>;
 
-export default function EnquiryForm({ onSuccess }: Props) {
+export default function EnquiryForm({
+  onSuccess,
+  heading,
+  lead,
+  note,
+}: Props) {
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
+  const [slow, setSlow] = useState(false);
   const [differentWhatsapp, setDifferentWhatsapp] = useState(false);
   const startedRef = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -84,6 +93,9 @@ export default function EnquiryForm({ onSuccess }: Props) {
     }
 
     setSubmitting(true);
+    // The server sleeps when unused and can take a while to wake. Offer another
+    // way through rather than leaving someone watching a disabled button.
+    const slowTimer = window.setTimeout(() => setSlow(true), 8000);
     try {
       const result = await submitEnquiry({
         ...form,
@@ -108,9 +120,25 @@ export default function EnquiryForm({ onSuccess }: Props) {
       setServerError(apiError.message || 'Submission failed. Please try again.');
       // Entered data is intentionally preserved so the user can correct and resubmit.
     } finally {
+      window.clearTimeout(slowTimer);
+      setSlow(false);
       setSubmitting(false);
     }
   };
+
+  /** The same details as a WhatsApp message, so nothing has to be typed twice. */
+  const asMessage = () => [
+    'Hello, I would like to discuss a website.',
+    '',
+    `Name: ${form.full_name}`,
+    `Business: ${form.business_name}`,
+    `Category: ${form.business_category}`,
+    `City: ${form.city}`,
+    `About the business: ${form.business_description}`,
+    form.required_features && `Features: ${form.required_features}`,
+    form.existing_website_url && `Current website: ${form.existing_website_url}`,
+    form.additional_requirements && `Also: ${form.additional_requirements}`,
+  ].filter(Boolean).join('\n');
 
   const field = (
     name: keyof FormData,
@@ -154,10 +182,9 @@ export default function EnquiryForm({ onSuccess }: Props) {
     <section className="section section-alt" id="enquiry" ref={sectionRef}>
       <div className="container narrow">
         <div className="section-head">
-          <h2>Apply for Your Business Website</h2>
+          <h2>{heading}</h2>
           <p>
-            Share your business details below. Every enquiry is reviewed personally, and
-            we'll contact you to discuss the next steps.
+            {lead}
             {config.whatsappNumber && (
               <>
                 {' '}Prefer not to fill a form?{' '}
@@ -263,6 +290,15 @@ export default function EnquiryForm({ onSuccess }: Props) {
           {serverError && (
             <div className="form-server-error" role="alert">{serverError}</div>
           )}
+          {(serverError || slow) && config.whatsappNumber && (
+            <div className="n-formfail" role="status">
+              <p>{serverError ? 'Your details are still here. You can send them on WhatsApp instead.' : 'This is taking longer than usual. You can send the same details on WhatsApp.'}</p>
+              <a
+                className="n-btn" href={whatsappLink(asMessage())} target="_blank" rel="noopener noreferrer"
+                onClick={() => trackEvent('promo_whatsapp_click', { placement: 'form_fallback' })}
+              >Send my details on WhatsApp</a>
+            </div>
+          )}
 
           <button type="submit" className="btn btn-primary btn-lg btn-glow" disabled={submitting}>
             {submitting ? 'Submitting…' : 'Submit Enquiry'}
@@ -272,10 +308,7 @@ export default function EnquiryForm({ onSuccess }: Props) {
               This can take up to a minute on the first request of the day — please don't close this page.
             </p>
           )}
-          <p className="section-note">
-            Applications are reviewed individually and submitting one does not guarantee
-            selection — see programme terms above.
-          </p>
+          <p className="section-note">{note}</p>
         </form>
       </div>
     </section>

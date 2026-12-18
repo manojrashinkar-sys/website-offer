@@ -463,3 +463,27 @@
 }
 .advisor-link:hover { text-decoration-color: var(--advisor-ink); }
 .advisor-link:focus-visible { outline: 2px solid var(--advisor-ink); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------- Voice and the photo card maker ---------- */
+.advisor-mic {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none; border: 0; color: var(--text-body);
+}
+.advisor-mic:hover { background: var(--border-subtle); color: var(--color-ink); }
+.advisor-studio { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; }
+.advisor-panel [hidden] { display: none; }
+.advisor-back {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none; border: 0; color: var(--color-ink);
+}
+.advisor-back svg { transform: rotate(180deg); }
+.advisor-back:hover { background: var(--color-surface-alt); }
+.advisor-hint-card { display: inline-flex; align-items: center; gap: 0.3rem; border-color: var(--red); color: var(--color-ink); }
+.advisor-open-card {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px;
+  padding: 0 1rem; border: 0; border-radius: 9px; cursor: pointer;
+  background: var(--red); color: #fff; font: inherit; font-size: 0.88rem; font-weight: 600;
+}
+.advisor-open-card:hover { background: var(--red-d); }

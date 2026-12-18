@@ -10,12 +10,10 @@
 
 :root {
   /* ---- Typefaces ----
-     Sora for headings: geometric, confident, and distinct enough that the
-     page stops looking like every other default-stack site. Manrope for body:
-     warmer and more open than Inter at small sizes, with a taller x-height
-     that holds up on phones. */
-  --font: "Manrope", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Sora", var(--font);
+     Funnel Display for headings and Funnel Sans for text, served from
+     our own address. See fonts.css. */
+  --font: "Funnel Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Funnel Display", var(--font);
 
   /* ---- Refined neutrals ----
      Deeper ink reads as more considered than near-black grey, and the page

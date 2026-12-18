@@ -6,12 +6,13 @@
          the layout viewport instead of sliding it upward, so fixed elements
          (the assistant sheet, the sticky bar) stay where they are put. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-    <title>Professional Business Website Development | Website Offer</title>
+    <title>Website Design &amp; Web Applications for Business | Web Services</title>
     <meta
       name="description"
-      content="Apply for a professional, mobile-responsive business website with WhatsApp integration, enquiry forms and deployment support. A limited introductory programme — selected businesses may qualify for reduced development charges."
+      content="Websites, web applications, and the WhatsApp, Facebook, Instagram and Google presence around them, built and connected as one. You deal directly with the developer, and every account ends up in your name."
     />
-    <link rel="canonical" href="https://website-offer.manojrashinkar.com/" />
+    <!-- scripts/prerender.mjs writes each page's own title, description and
+         address over these when the site is built. -->
 
     <!-- Sets the theme before first paint. Running this from React would show
          a light flash on every load for anyone using the dark theme. -->
@@ -25,51 +26,49 @@
         } catch (e) {
           /* Blocked storage just means the light theme is used. */
         }
+        // The built page is in English. For a Marathi reader it stays hidden
+        // for the moment it takes to translate, and never longer than 4 seconds.
+        try {
+          var asked = (location.search.match(/[?&]lang=(en|mr)/) || [])[1] || localStorage.getItem('ws_lang');
+          var langs = navigator.languages || [navigator.language];
+          if (asked === 'mr' || (!asked && langs.some(function (tag) { return /^mr\b/i.test(tag); }))) {
+            document.documentElement.lang = 'mr';
+            document.documentElement.setAttribute('data-wait', '');
+            setTimeout(function () { document.documentElement.removeAttribute('data-wait'); }, 4000);
+          }
+        } catch (e) {
+          /* The page simply starts in English. */
+        }
       })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#d41f38" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <!-- Open Graph (WhatsApp / LinkedIn preview) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Professional Business Website Development" />
+    <meta property="og:title" content="Web Services" />
     <meta
       property="og:description"
-      content="Apply for a professional, mobile-responsive business website with WhatsApp integration, enquiry forms and deployment support."
+      content="Websites, web applications, and the WhatsApp, Facebook, Instagram and Google presence around them, built and connected as one. You deal directly with the developer, and every account ends up in your name."
     />
-    <meta property="og:url" content="https://website-offer.manojrashinkar.com/" />
-    <meta property="og:site_name" content="Business Websites" />
-    <!-- TODO: drop a real 1200x630 image at frontend/public/og-image.png — until
-         then this points at a file that doesn't exist yet, so WhatsApp/LinkedIn
-         shares will show no preview thumbnail (falls back gracefully, just plain). -->
-    <meta property="og:image" content="https://website-offer.manojrashinkar.com/og-image.png" />
+    <meta property="og:site_name" content="Web Services" />
+    <meta property="og:image" content="https://webservices.manojrashinkar.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Professional Business Website Development" />
+    <meta name="twitter:title" content="Web Services" />
     <meta
       name="twitter:description"
-      content="Apply for a professional, mobile-responsive business website with WhatsApp integration, enquiry forms and deployment support."
+      content="Websites, web applications, and the WhatsApp, Facebook, Instagram and Google presence around them, built and connected as one. You deal directly with the developer, and every account ends up in your name."
     />
-    <meta name="twitter:image" content="https://website-offer.manojrashinkar.com/og-image.png" />
+    <meta name="twitter:image" content="https://webservices.manojrashinkar.com/og-image.png" />
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Business Websites",
-      "description": "Professional business website design and development, including mobile-responsive design, enquiry forms, WhatsApp integration and deployment support.",
-      "url": "https://website-offer.manojrashinkar.com/",
-      "serviceType": "Business website design and development"
-    }
-    </script>
+    <!--page-head-->
   </head>
   <body>
     <div id="root"></div>

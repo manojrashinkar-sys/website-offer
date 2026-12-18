@@ -44,6 +44,8 @@ function tokenise(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
+    // "I have a store" is about a shop; "do you store my data" is not.
+    .replace(/\b(?:a|an|my|our|the)\s+((?:[a-z]+\s+)?)store\b/g, ' $1 shop ')
     .split(/\s+/)
     .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
 }

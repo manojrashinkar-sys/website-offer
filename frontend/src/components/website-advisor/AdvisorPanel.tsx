@@ -10,6 +10,10 @@ import { buildSummary, summaryMessage, type LeadSummary } from '../../lib/adviso
 import { customQuestionsRemaining, LIMITS, recordCustomQuestion } from '../../lib/advisor/session';
 import roadmap from '../../data/roadmap.json';
 import technologies from '../../data/technologies.json';
+import LazyCardStudio from '../../card-kit/LazyCardStudio';
+import { useVoice } from '../../hooks/useVoice';
+import { addWords, isMarathi, tr, useLang } from '../../i18n/core';
+import { englishWords, gloss } from '../../i18n/gloss';
 import Icon from '../Icon';
 
 type Block =
@@ -17,6 +21,7 @@ type Block =
   | { kind: 'visitor'; text: string; id: string }
   | { kind: 'faq-list'; items: FaqItem[]; id: string }
   | { kind: 'recommendation'; value: Recommendation; answers: RecommendationAnswers; id: string }
+  | { kind: 'card'; id: string }
   | { kind: 'summary'; value: LeadSummary; id: string };
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
@@ -28,7 +33,14 @@ const nextId = () => `b${(blockId += 1)}`;
 const OPENING =
   'Hello, I am MIRA — the website assistant here.\n\nTell me about your business in a sentence ' +
   'or two and I will suggest what kind of website would suit it, and how it would be built. ' +
-  'Or ask me anything — cost, domains, hosting, how long it takes.';
+  'Or ask me anything — cost, domains, hosting, how long it takes.\n\n' +
+  'I can also turn your photo into a greeting card, ready for WhatsApp.';
+
+/** A greeting card, and not a business card or a card payment. */
+const wantsCard = (text: string) =>
+  (/\b(birthday|anniversary|greetings?|wish(es)?|photo ?card|invitation)\b/i.test(text)
+    || (/\bcards?\b/i.test(text) && /\b(make|create|design|photo|picture|send)\b/i.test(text)))
+  && !/\b(website|site|business card|visiting card|credit|debit|payments?|pay)\b/i.test(text);
 
 // Quiet prompts, not a menu of buttons. Kept short so they read as examples of
 // what you might type rather than a set of options you must choose between.
@@ -77,10 +89,30 @@ function linkify(text: string): React.ReactNode[] {
   });
 }
 
+/** Asking for free or cheaper work. Always the same written answer, never the model's. */
+const asksForFree = (text: string) =>
+  /\b(free|discounts?|no cost|without (any )?(cost|charges?|fees?))\b/i.test(text)
+  && !/\b(hosting|domains?|ssl|e-?mail|servers?|database|maps?)\b/i.test(text);
+
 const FOLLOW_UP: Record<string, string> = {
   businessType: 'What kind of business is it? Even one word helps — a shop, a clinic, a manufacturer.',
   goal: 'And what should the website mainly do for you — present the business, bring in enquiries, or show products?',
 };
+
+let answersReady = false;
+/** MIRA's written answers in Marathi, fetched when she is first opened in it. */
+async function loadAnswers() {
+  const { answers, categories } = await import('../../i18n/mr-faq');
+  const entries = { ...categories };
+  Object.entries(answers).forEach(([id, [question, answer]]) => {
+    const item = getFaq(id);
+    if (!item) return;
+    entries[item.question] = question;
+    entries[item.answer] = answer;
+  });
+  addWords(entries);
+  answersReady = true;
+}
 
 export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [blocks, setBlocks] = useState<Block[]>([{ kind: 'advisor', text: OPENING, id: nextId() }]);
@@ -93,6 +125,13 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
   // Prompts collapse away on request. On a phone they occupy a third of the
   // sheet, which is space you want back once you are reading an answer.
   const [showPrompts, setShowPrompts] = useState(true);
+  const [making, setMaking] = useState(false);
+  const lang = useLang();
+  const [, redraw] = useState(0);
+
+  useEffect(() => {
+    if (lang === 'mr' && !answersReady) loadAnswers().then(() => redraw((n) => n + 1)).catch(() => undefined);
+  }, [lang]);
 
   const panelRef = useRef<HTMLDivElement>(null);
   const streamRef = useRef<HTMLDivElement>(null);
@@ -113,8 +152,8 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
   }, [blocks.length]);
 
   useEffect(() => {
-    if (open) requestAnimationFrame(() => inputRef.current?.focus());
-  }, [open]);
+    if (open && !making) requestAnimationFrame(() => inputRef.current?.focus());
+  }, [open, making]);
 
   useEffect(() => {
     if (!open) return;
@@ -122,7 +161,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
       if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
       if (event.key !== 'Tab') return;
       const items = Array.from(
-        panelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], textarea') ?? [],
+        panelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], textarea, input') ?? [],
       ).filter((element) => element.offsetParent !== null);
       if (!items.length) return;
       const first = items[0];
@@ -231,6 +270,11 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
+  const openCard = (placement: string) => {
+    setMaking(true);
+    trackEvent('card_studio_opened', { placement });
+  };
+
   const answerFaq = (item: FaqItem, echo = true) => {
     if (echo) push({ kind: 'visitor', text: item.question });
     push({ kind: 'advisor', text: item.answer });
@@ -258,7 +302,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
           'The early ones — discovery, requirements and content — decide most of the outcome; development, ' +
           'testing, domain setup and launch follow, then handover and optional support.\n\n' +
           'Every stage is broken down here, including what we do and what you provide:\n' +
-          'https://website-offer.manojrashinkar.com/development-roadmap',
+          'https://webservices.manojrashinkar.com/process',
       });
     } else {
       const core = (technologies as Array<Record<string, unknown>>).filter((t) => !t.requiresPaidInfrastructure);
@@ -287,10 +331,19 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
     push({ kind: 'visitor', text });
     setDraft('');
 
-    const known = bestFaqAnswer(text);
+    // The matching below is written in English; this lets it read Marathi too.
+    const sense = gloss(text);
+
+    if (wantsCard(sense)) {
+      push({ kind: 'advisor', text: 'I can make that here. Choose a photo, pick a design and add the name. Your photo stays on your device.' });
+      push({ kind: 'card' });
+      return;
+    }
+
+    const known = (asksForFree(sense) && getFaq('start-offer')) || bestFaqAnswer(sense);
     if (known) { answerFaq(known, false); return; }
 
-    const inferred = inferBrief(text);
+    const inferred = inferBrief(sense);
     const merged: RecommendationAnswers = {
       businessType: inferred.answers.businessType ?? brief.businessType,
       goal: inferred.answers.goal ?? brief.goal,
@@ -318,7 +371,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
           'questions below, or you can carry on with us directly — that way you get a proper answer ' +
           'rather than a general one.',
       });
-      const related = searchFaqs(text, 3).map((match) => match.item);
+      const related = searchFaqs(sense, 3).map((match) => match.item);
       if (related.length) push({ kind: 'faq-list', items: related });
       trackEvent('ai_limit_reached');
       return;
@@ -330,7 +383,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
       const response = await fetch('/api/advisor/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text }),
+        body: JSON.stringify({ question: text, terms: englishWords(text), lang: isMarathi() ? 'mr' : 'en' }),
       });
       if (!response.ok) throw new Error(String(response.status));
       const data = (await response.json()) as { answer?: string };
@@ -345,13 +398,18 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
           'I cannot reach my detailed guidance just now. These may cover it — or tell me about your ' +
           'business and I will suggest a setup without needing it.',
       });
-      const related = searchFaqs(text, 3).map((match) => match.item);
+      const related = searchFaqs(sense, 3).map((match) => match.item);
       if (related.length) push({ kind: 'faq-list', items: related });
     } finally {
       setBusy(false);
       setCooldown(LIMITS.cooldownSeconds);
     }
   };
+
+  const voice = useVoice((text, done) => {
+    if (done) void send(text.slice(0, LIMITS.maxQuestionLength));
+    else setDraft(text.slice(0, LIMITS.maxQuestionLength));
+  });
 
   return (
     <>
@@ -365,11 +423,16 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
         aria-hidden={!open}
       >
         <header className="advisor-head">
+          {making && (
+            <button type="button" className="advisor-back" onClick={() => setMaking(false)} aria-label="Back to the chat">
+              <Icon name="arrow-right" size={17} />
+            </button>
+          )}
           <span className="advisor-head-text">
-            <strong>MIRA</strong>
-            <small>Website Assistant AI</small>
+            <strong>{making ? 'Photo card' : 'MIRA'}</strong>
+            <small>{making ? 'Made on your device' : 'Website Assistant AI'}</small>
           </span>
-          {blocks.length > 1 && (
+          {!making && blocks.length > 1 && (
             <button
               type="button"
               className="advisor-clear"
@@ -385,7 +448,13 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
           </button>
         </header>
 
-        <div className="advisor-stream" ref={streamRef}>
+        {making && (
+          <div className="advisor-studio">
+            <LazyCardStudio placement="advisor" />
+          </div>
+        )}
+
+        <div className="advisor-stream" ref={streamRef} hidden={making}>
           {blocks.map((block) => {
             if (block.kind === 'visitor') {
               return <p className="advisor-msg advisor-msg-visitor" key={block.id}>{block.text}</p>;
@@ -393,7 +462,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
             if (block.kind === 'advisor') {
               return (
                 <div className="advisor-msg advisor-msg-bot" key={block.id}>
-                  {block.text.split('\n\n').map((para, index) => <p key={index}>{linkify(para)}</p>)}
+                  {tr(block.text).split('\n\n').map((para, index) => <p key={index}>{linkify(para)}</p>)}
                 </div>
               );
             }
@@ -406,6 +475,14 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
                     </button>
                   ))}
                 </div>
+              );
+            }
+            if (block.kind === 'card') {
+              return (
+                <button type="button" className="advisor-open-card" key={block.id} onClick={() => openCard('advisor_reply')}>
+                  <Icon name="image" size={16} />
+                  Open the card maker
+                </button>
               );
             }
             if (block.kind === 'recommendation') {
@@ -467,7 +544,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
           )}
         </div>
 
-        <div className="advisor-compose">
+        <div className="advisor-compose" hidden={making}>
           {!showAllFaqs && !showPrompts && (
             <button
               type="button"
@@ -488,6 +565,10 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
                 aria-label="Hide suggested questions"
               >
                 Hide
+              </button>
+              <button type="button" className="advisor-hint advisor-hint-card" onClick={() => openCard('advisor_hint')}>
+                <Icon name="image" size={13} />
+                Make a photo card
               </button>
               {SUGGESTIONS.map((suggestion) => {
                 const item = getFaq(suggestion.faqId);
@@ -532,12 +613,23 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
               value={draft}
               rows={1}
               maxLength={LIMITS.maxQuestionLength}
-              placeholder="Chat with MIRA…"
+              placeholder={voice.listening ? 'Listening…' : 'Chat with MIRA…'}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(); }
               }}
             />
+            {voice.supported && (
+              <button
+                type="button"
+                className={`advisor-mic ${voice.listening ? 'is-on' : ''}`}
+                aria-pressed={voice.listening}
+                aria-label={voice.listening ? 'Stop listening' : 'Speak your question'}
+                onClick={voice.toggle}
+              >
+                <Icon name="mic" size={17} />
+              </button>
+            )}
             <button
               type="button"
               className="advisor-send"
@@ -548,6 +640,7 @@ export default function AdvisorPanel({ open, onClose }: { open: boolean; onClose
               <Icon name="arrow-up" size={17} />
             </button>
           </div>
+          {voice.problem && <p className="advisor-foot-note" role="alert">{voice.problem}</p>}
           <p className="advisor-foot-note">
             {cooldown > 0
               ? `One moment — ${cooldown}s`

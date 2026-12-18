@@ -3,8 +3,8 @@
 - knowledgeVersion: 1.0.0
 - lastUpdated: 2026-08-07
 - sourcePages:
-  - https://website-offer.manojrashinkar.com/
-  - https://website-offer.manojrashinkar.com/development-roadmap
+  - https://webservices.manojrashinkar.com/
+  - https://webservices.manojrashinkar.com/process
   - https://manojrashinkar.com/
 - publicInformationOnly: true
 
@@ -30,10 +30,9 @@ Clients are typically small and growing businesses: manufacturers, service
 providers, consultants, retailers, restaurants, healthcare professionals,
 construction and real-estate firms, local businesses and startups.
 
-An introductory programme is currently open under which selected initial
-business-profile websites may be developed without a development fee, subject to
-scope review and approval. This is a limited programme, not a permanent offer,
-and third-party charges are always payable by the client.
+Development is paid, professional work and is always quoted in writing. Never
+offer, suggest or hint at free, waived or discounted development. Third-party
+charges are paid by the client directly to the provider.
 
 ---
 

@@ -6,7 +6,6 @@
 // so rather than being passed off as delivered.
 
 export const venture = {
-  parent: 'Manoj Rashinkar Venture',
   branch: 'Web Services',
   tagline: 'The complete digital face of your business',
   // Used in structured data and wherever the operation needs describing in one
@@ -114,6 +113,8 @@ export const capabilities: Capability[] = [
 ];
 
 export interface WorkItem {
+  /** Names the clean captures: /images/work/<key>-desktop.webp and -phone.webp. */
+  key: string;
   name: string;
   sector: string;
   type: string;
@@ -127,29 +128,18 @@ export interface WorkItem {
    */
   status?: 'live' | 'preview';
   /**
-   * Screenshots of the delivered site, first one first — the home page.
-   *
-   * Optional on purpose: a card reads correctly without any, so a project can
-   * be listed the day the client agrees and the pictures can follow. Produced
-   * by scripts/optimise-shots.mjs from the originals in backend/, which
-   * downscales them to 1000px; the raw exports are two to six times larger
-   * than anything the page can display.
-   *
-   * Alt text describes the business and the page, not the medium — a screen
-   * reader gets nothing from "screenshot of a website".
+   * Describes the home page for someone who cannot see the picture: the
+   * business and the page, never "screenshot of a website".
    */
-  shots?: { src: string; alt: string }[];
+  alt: string;
 }
 
 /** Only clients who have agreed to be shown publicly. */
 export const work: WorkItem[] = [
   {
+    key: 'yojit',
     name: 'Yojit Enterprises',
-    shots: [
-      { src: '/images/work/yojit.png', alt: 'Yojit Enterprises home page, introducing the dairy processing equipment business' },
-      { src: '/images/work/yojit-2.png', alt: 'The Yojit Enterprises product range, laid out for technical buyers' },
-      { src: '/images/work/yojit-3.png', alt: 'Completed projects listed on the Yojit Enterprises site' },
-    ],
+    alt: 'Yojit Enterprises home page, introducing the dairy processing equipment business',
     sector: 'Dairy processing equipment manufacturer, Nashik',
     type: 'Manufacturer website',
     url: 'https://manojrashinkar.com/yojit-enterprises',
@@ -161,11 +151,9 @@ export const work: WorkItem[] = [
     status: 'live',
   },
   {
+    key: 'rbads',
     name: 'RB Ads',
-    shots: [
-      { src: '/images/work/rbads.png', alt: 'RB Ads home page, an advertising agency in Shrirampur' },
-      { src: '/images/work/rbads-2.png', alt: 'RB Ads work page, showing its reels and campaign services' },
-    ],
+    alt: 'RB Ads home page, an advertising agency in Shrirampur',
     sector: 'Advertising agency, Shrirampur',
     type: 'Agency website',
     url: 'https://rbads.in/',
@@ -177,10 +165,23 @@ export const work: WorkItem[] = [
     status: 'live',
   },
   {
-    name: 'Om Kale Photography',
-    shots: [
-      { src: '/images/work/omkale.png', alt: 'Om Kale Photography gallery page, written in Marathi' },
+    key: 'dhanwantari',
+    name: 'Shri Dhanwantari Chashmawala',
+    alt: 'Shri Dhanwantari Chashmawala home page in Marathi, with the optical shop front and eye test booking',
+    sector: 'Optical shop and eye testing, Songaon Satral',
+    type: 'Shop website',
+    url: 'https://dhanwantarichashmawala-euep.vercel.app/',
+    highlights: [
+      'Written in Marathi first, with short English lines alongside',
+      'Short videos of real frames, each with its own WhatsApp question',
+      'Eye test requests arrive on the shop’s WhatsApp, already filled in',
     ],
+    status: 'live',
+  },
+  {
+    key: 'omkale',
+    name: 'Om Kale Photography',
+    alt: 'Om Kale Photography gallery page, written in Marathi',
     sector: 'Wedding and event photography, Pimpalgaon Malvi, Ahilyanagar',
     type: 'Photography website',
     url: 'https://omkale-undertesting.manojrashinkar.com/',
@@ -226,25 +227,6 @@ export const pipeline = [
     body: 'Business Profile, Maps and search set up and pointing at you.',
   },
 ];
-
-/**
- * The person, for the About and Contact pages.
- *
- * The site's whole argument is that you deal with the developer rather than
- * an account manager, and it was making that argument in prose while showing
- * nobody. A photograph and a name is the single most candid thing a
- * one-person operation can put above the fold, and no competing agency can
- * copy it — they would have to show a department.
- */
-export const founder = {
-  name: 'Manoj Rashinkar',
-  role: 'Developer · Web Services',
-  line:
-    'I plan, design, build and hand over every project myself. The person you '
-    + 'discuss it with is the person who writes the code.',
-  photo: { src: '/images/about/manoj.jpg', alt: 'Manoj Rashinkar' },
-  portfolio: 'https://manojrashinkar.com/',
-};
 
 /**
  * Where the work has actually happened.
@@ -317,27 +299,22 @@ export const pages = {
       'Websites, web applications, and the WhatsApp, Facebook, Instagram and Google presence ' +
       'around them — built and connected as one. You deal directly with the developer, and every ' +
       'account ends up in your name.',
-    heading: 'The complete digital face of your business',
-    // No mention of branches or parent companies here. A prospective client is
-    // deciding whether we can help them; our internal structure tells them
-    // nothing about that. It belongs on the About page, where it answers a
-    // question someone has actually asked.
+    heading: 'From rough idea to finished website',
     lead:
-      'Not just a website — the whole of it. The site, WhatsApp, Facebook, Instagram and Google, ' +
-      'set up and connected so a customer finds the same business wherever they look. You deal ' +
-      'directly with the developer, and every account ends up in your name.',
+      'Tell us about your business. We plan it, design it, build it and put it online in your ' +
+      'name, connected to WhatsApp, Facebook, Instagram and Google.',
   },
   about: {
     path: 'about',
     nav: 'About Us',
-    title: 'About Web Services | Manoj Rashinkar Venture',
+    title: 'About Us | Web Services',
     description:
-      'Who we are, how the Web Services branch works, and the principles behind it: direct contact ' +
+      'Who we are, how we work, and the principles behind it: direct contact ' +
       'with the developer, written scope, and full ownership of everything we build for you.',
     heading: 'About Web Services',
     lead:
       'A small, deliberate operation built around one idea: a business should understand, control ' +
-      'and own its own website. Web Services is the web development arm of Manoj Rashinkar Venture.',
+      'and own its own website.',
   },
   services: {
     path: 'services',
@@ -354,7 +331,7 @@ export const pages = {
   work: {
     path: 'work',
     nav: 'Our Work',
-    title: 'Our Work | Web Services — Manoj Rashinkar Venture',
+    title: 'Our Work | Web Services',
     description:
       'Projects we are permitted to show publicly. A client’s work appears here only once that client ' +
       'has agreed to it, so this page grows by consent rather than all at once.',
@@ -362,6 +339,18 @@ export const pages = {
     lead:
       'Everything on this page is here because the client agreed to it. Nothing is here because it ' +
       'filled a gap.',
+  },
+  plan: {
+    path: 'plan',
+    nav: 'Plan & Cost',
+    title: 'Plan Your Website & Understand the Cost | Web Services',
+    description:
+      'Plan your business website in a minute: the pages, features and hosting it needs, what it ' +
+      'depends on for cost, what other companies charge, and answers to common questions.',
+    heading: 'Plan your website',
+    lead:
+      'Choose your kind of business and what the website should do. You will see the pages, what it ' +
+      'runs on, and what you would pay others for.',
   },
   process: {
     path: 'process',
@@ -378,7 +367,7 @@ export const pages = {
   contact: {
     path: 'contact',
     nav: 'Contact',
-    title: 'Contact Web Services | Manoj Rashinkar Venture',
+    title: 'Contact | Web Services',
     description:
       'Start a conversation about your website or web application. Tell us what your business does ' +
       'and what you need — we will tell you honestly whether we are the right fit.',
@@ -402,12 +391,12 @@ export type PageKey = keyof typeof pages;
  * Used by the header, the mobile strip, the drawer and the footer, so this
  * one line is the whole ordering.
  */
-export const navOrder: PageKey[] = ['home', 'services', 'work', 'process', 'contact', 'about'];
+export const navOrder: PageKey[] = ['home', 'services', 'work', 'plan', 'process', 'contact', 'about'];
 
 /* ---------------- About page ---------------- */
 
 export const aboutStory: string[] = [
-  'Manoj Rashinkar Venture covers a few different lines of work. Web Services is the branch that ' +
+  'Web Services ' +
     'builds for the web — company websites, catalogues, web applications and the infrastructure ' +
     'underneath them.',
   'It exists because of a pattern that keeps repeating. A business pays for a website, and a year ' +
@@ -415,7 +404,7 @@ export const aboutStory: string[] = [
     'can explain what the monthly charge is for. The site was never tested on a phone, which is ' +
     'where nearly all of its visitors actually are.',
   'None of that is a technical failure. It is a failure of arrangement — of who owns what, who can ' +
-    'change what, and what was agreed at the start. So that is what this branch is organised around.',
+    'change what, and what was agreed at the start. So that is what we are organised around.',
 ];
 
 export interface Value {
@@ -462,26 +451,6 @@ export const whoWeServe: string[] = [
   'Businesses whose current website is dated, slow, or unusable on a phone',
   'Founders who need a working web application, not a brochure',
 ];
-
-export const founderNote = {
-  heading: 'Who you will be dealing with',
-  body:
-    'Web Services is run by Manoj Rashinkar, who handles the discussion, the design, the ' +
-    'development and the handover. There is no account manager in between, which means answers ' +
-    'come from the person who actually knows, and nothing is lost in translation between a brief ' +
-    'and a build.',
-  linkLabel: 'manojrashinkar.com',
-  linkUrl: 'https://manojrashinkar.com',
-  /**
-   * A photograph. "You deal directly with the developer" is the strongest
-   * thing this page says, and it is considerably more credible with a face
-   * next to it. Drop a square image in public/images/about/ and set this.
-   */
-  photo: {
-    src: '/images/about/manoj.jpg',
-    alt: 'Manoj Rashinkar',
-  } as { src: string; alt: string } | null,
-};
 
 /* ---------------- Services page ---------------- */
 

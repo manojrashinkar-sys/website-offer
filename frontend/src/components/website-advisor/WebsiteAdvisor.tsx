@@ -81,7 +81,7 @@ export default function WebsiteAdvisor() {
           >
             <span className="advisor-greeting-title">Hi, I&rsquo;m MIRA. How can I help?</span>
             <span className="advisor-greeting-text">
-              Tell me about your business and I&rsquo;ll suggest the right website for it — free, and in about a minute.
+              Tell me about your business and I&rsquo;ll suggest the right website for it, in about a minute.
             </span>
           </button>
           <button

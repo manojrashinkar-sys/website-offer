@@ -24,7 +24,7 @@ services:
       - key: ADMIN_API_TOKEN
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://website-offer.manojrashinkar.com
+        value: https://webservices.manojrashinkar.com,https://website-offer.manojrashinkar.com
       - key: RATE_LIMIT_MAX_SUBMISSIONS
         value: "5"
       - key: RATE_LIMIT_WINDOW_MINUTES

@@ -5,12 +5,16 @@ import { postSubmissionMessage, whatsappLink } from '../utils/whatsapp';
 
 interface Props {
   open: boolean;
+  note?: string;
   onClose: () => void;
   reference?: string;
   applicant: { name: string; businessName: string; category: string; city: string };
 }
 
-export default function SuccessModal({ open, onClose, reference, applicant }: Props) {
+export default function SuccessModal({
+  open, onClose, reference, applicant,
+  note = 'Work begins only after the scope is agreed with you in writing.',
+}: Props) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -59,8 +63,7 @@ export default function SuccessModal({ open, onClose, reference, applicant }: Pr
           </div>
         )}
         <p className="modal-note">
-          Selection under the introductory programme is confirmed only after review and
-          a written proposal.
+          {note}
         </p>
         <div className="modal-actions">
           {config.whatsappNumber && (

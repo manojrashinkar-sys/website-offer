@@ -12,9 +12,11 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     response = await fetch(`${config.apiBaseUrl}${path}`, {
       headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
       ...options,
+      // Long enough for a sleeping server to wake, short enough to give up.
+      signal: AbortSignal.timeout(60_000),
     });
   } catch {
-    throw { status: 0, message: 'Unable to reach the server. Please check your connection and try again.' } as ApiError;
+    throw { status: 0, message: 'We could not reach the server.' } as ApiError;
   }
 
   let body: any = null;

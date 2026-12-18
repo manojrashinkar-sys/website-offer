@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
-// This is a client-rendered SPA, so per-route SEO tags have to be applied to the
-// document at runtime. Everything set here is reverted on unmount, which keeps
-// index.html's own tags authoritative for the offer page at "/".
+// The build writes these tags into each page's HTML (scripts/prerender.mjs).
+// Here they are kept right as the visitor moves between pages or changes
+// language. Everything set is reverted on unmount.
 
 export interface StructuredData {
   '@context': string;
@@ -24,6 +24,13 @@ export interface DocumentMeta {
 }
 
 type Restore = () => void;
+
+let drawn: DocumentMeta | undefined;
+/** The tags of the page just rendered during the build. */
+export function drawnMeta(): DocumentMeta {
+  if (!drawn) throw new Error('The page set no title or description.');
+  return drawn;
+}
 
 function setNamedMeta(attr: 'name' | 'property', key: string, value: string): Restore {
   const selector = `meta[${attr}="${CSS.escape(key)}"]`;
@@ -64,6 +71,8 @@ export function useDocumentMeta(meta: DocumentMeta) {
     title, description, canonical, keywords, robots, og, twitter, structuredData,
   } = meta;
 
+  if (import.meta.env.SSR) drawn = meta;
+
   // Serialised so a caller can pass fresh object literals without re-running
   // the effect on every render.
   const key = JSON.stringify(meta);
@@ -87,6 +96,7 @@ export function useDocumentMeta(meta: DocumentMeta) {
       restores.push(setNamedMeta('name', name, value));
     });
 
+    document.head.querySelectorAll('script[data-built]').forEach((node) => node.remove());
     (structuredData ?? []).forEach((data) => {
       const script = document.createElement('script');
       script.type = 'application/ld+json';

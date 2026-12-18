@@ -1,7 +1,0 @@
-# Served as /robots.txt on webservices.manojrashinkar.com only.
-# See the host-conditional rewrite in vercel.json.
-
-User-agent: *
-Allow: /
-
-Sitemap: https://webservices.manojrashinkar.com/sitemap.xml

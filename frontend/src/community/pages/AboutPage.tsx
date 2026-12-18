@@ -1,143 +1,74 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { trackEvent } from '../../analytics';
 import {
-  aboutStory, commitments, serviceAreas, values, venture, whoWeServe,
+  aboutStory, commitments, pages, serviceAreas, values, whoWeServe,
 } from '../../content/communityContent';
-import { useDiscussAction } from '../../hooks/useDiscussAction';
-import { communityPath } from '../routing';
 import { useCommunityMeta } from '../useCommunityMeta';
-import PageHero from '../PageHero';
-import FounderCard from '../FounderCard';
-import SafeImage from '../SafeImage';
-import CommunityCta from '../CommunityCta';
-import Icon from '../../components/Icon';
-import Reveal from '../../components/Reveal';
+import { ClosingBand, PageTop } from '../Actions';
+import { OwnerDemo } from '../demos/LabDemos';
 
 export default function AboutPage() {
-  const discuss = useDiscussAction('community_about');
   useCommunityMeta('about');
   useEffect(() => { trackEvent('community_page_view', { page: 'about' }); }, []);
 
   return (
     <>
-      <PageHero page="about" eyebrow={venture.parent} />
+      <PageTop heading={pages.about.heading} lead={pages.about.lead} />
 
-      {/* ---------- Story ---------- */}
-      <section className="section">
-        <div className="container community-prose-wrap">
-          <Reveal>
-            <div className="section-head">
-              <h2>Why this branch exists</h2>
-            </div>
-          </Reveal>
-          <div className="community-prose">
-            {aboutStory.map((paragraph, index) => (
-              <Reveal key={paragraph.slice(0, 24)} delay={index * 70}>
-                <p>{paragraph}</p>
-              </Reveal>
+      <section className="n-sec">
+        <div className="n-w n-story">
+          <h2>Why we do this</h2>
+          <div>{aboutStory.map((paragraph) => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}</div>
+        </div>
+      </section>
+
+      <section className="n-sec n-keys">
+        <div className="n-w n-keysgrid">
+          <div>
+            <h2>Who holds the keys?</h2>
+            <p>Most website trouble starts here. Switch between the two and see the difference.</p>
+          </div>
+          <OwnerDemo />
+        </div>
+      </section>
+
+      <section className="n-sec">
+        <div className="n-w">
+          <h2>What we hold to</h2>
+          <dl className="n-values">
+            {values.map((value) => (
+              <div key={value.title}><dt>{value.title}</dt><dd>{value.body}</dd></div>
             ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="n-sec n-serve">
+        <div className="n-w n-keysgrid">
+          <div>
+            <h2>Who we usually work with</h2>
+            <ul>{whoWeServe.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div>
+            <h2>{serviceAreas.heading}</h2>
+            <p className="n-places">{serviceAreas.places.join(', ')}</p>
+            <p>{serviceAreas.body}</p>
           </div>
         </div>
       </section>
 
-      {/* ---------- Values ---------- */}
-      <section className="section section-alt">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <h2>What we hold to</h2>
-              <p>Four principles that decide how the work is done, and what we will not do.</p>
-            </div>
-          </Reveal>
-
-          <div className="pillar-grid">
-            {values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 70}>
-                <article className="pillar-card">
-                  <span className="pillar-icon"><Icon name={value.icon} size={24} /></span>
-                  <h3>{value.title}</h3>
-                  <p>{value.body}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+      <section className="n-sec">
+        <div className="n-w n-story">
+          <h2>Said plainly, before you ask</h2>
+          <ul className="n-plain">{commitments.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
       </section>
 
-      {/* ---------- Who we serve ---------- */}
-      <section className="section">
-        <div className="container community-split">
-          <Reveal>
-            <div>
-              <div className="section-head section-head-left">
-                <h2>Who we usually work with</h2>
-                <p>
-                  Not an exhaustive list, and not a filter. If your business is not on it, ask
-                  anyway — the worst outcome is an honest no.
-                </p>
-              </div>
-              <ul className="tick-list">
-                {whoWeServe.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={90}>
-            <FounderCard />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- Where we work ---------- */}
-      <section className="section">
-        <div className="container community-prose-wrap">
-          <Reveal>
-            <div className="section-head">
-              <h2>{serviceAreas.heading}</h2>
-            </div>
-          </Reveal>
-          <Reveal delay={70}>
-            <p className="community-prose-lead">{serviceAreas.body}</p>
-            <ul className="place-list">
-              {serviceAreas.places.map((place) => (
-                <li key={place}>
-                  <Icon name="map-pin" size={15} />
-                  {place}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- Commitments ---------- */}
-      <CommunityCta
-        heading="Still deciding whether we are a fit?"
-        body="Look at how a project actually runs, or just describe your situation and get an honest read on it."
+      <ClosingBand
         page="about"
-      >
-        <Link className="btn btn-outline btn-lg" to={communityPath('process')}>How a Project Runs</Link>
-      </CommunityCta>
-
-      {/* ---------- Closing ---------- */}
-      <section className="section">
-        <div className="container">
-          <Reveal>
-            <div className="community-cta">
-              <h2>Still deciding whether we are a fit?</h2>
-              <p>
-                Look at how a project actually runs, or just describe your situation and get an
-                honest read on it.
-              </p>
-              <div className="community-cta-actions">
-                <Link className="btn btn-outline btn-lg" to={communityPath('process')}>How a Project Runs</Link>
-                <button className="btn btn-primary btn-lg" onClick={discuss}>Discuss a Project</button>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+        heading="Still deciding whether we are a fit?"
+        body="Describe your situation and get an honest read on it, including if the answer is no."
+      />
     </>
   );
 }

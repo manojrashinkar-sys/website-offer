@@ -1,46 +1,63 @@
 {
+  "redirects": [
+    {
+      "source": "/development-roadmap",
+      "has": [
+        {
+          "type": "host",
+          "value": "website-offer.manojrashinkar.com"
+        }
+      ],
+      "destination": "https://webservices.manojrashinkar.com/process",
+      "permanent": true
+    },
+    {
+      "source": "/community/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "website-offer.manojrashinkar.com"
+        }
+      ],
+      "destination": "https://webservices.manojrashinkar.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/((?!api/|admin/|assets/|images/|community|development-roadmap).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "website-offer.manojrashinkar.com"
+        }
+      ],
+      "destination": "https://webservices.manojrashinkar.com/plan",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "webservices.manojrashinkar.com"
-        }
-      ],
-      "destination": "/robots-webservices.txt"
-    },
-    {
-      "source": "/robots.txt",
-      "destination": "/robots-main.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "webservices.manojrashinkar.com"
-        }
-      ],
-      "destination": "/sitemap-webservices.xml"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap-main.xml"
-    },
-    {
       "source": "/((?!api/).*)",
-      "has": [
+      "destination": "/app.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(assets|fonts)/(.*)",
+      "headers": [
         {
-          "type": "host",
-          "value": "webservices.manojrashinkar.com"
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
-      ],
-      "destination": "/index-webservices.html"
+      ]
     },
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

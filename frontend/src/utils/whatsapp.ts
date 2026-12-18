@@ -1,16 +1,18 @@
 import { config } from '../config';
+import { trMessage } from '../i18n/core';
 
 // Builds wa.me click-to-chat links with a correctly URL-encoded message.
+// The message is in the language the visitor is reading.
 // Only information the visitor themselves typed is ever placed in the URL.
 
 export function whatsappLink(message: string): string {
   const number = config.whatsappNumber.replace(/\D/g, '');
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(trMessage(message))}`;
 }
 
 export function generalEnquiryMessage(): string {
   return (
-    'Hello, I visited your website-development offer page and want to ' +
+    'Hello, I visited the Web Services site and want to ' +
     'discuss a website for my business.'
   );
 }

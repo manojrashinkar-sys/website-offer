@@ -1,71 +1,33 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { config } from '../../config';
 import { trackEvent } from '../../analytics';
-import { processNote, stepDetail, steps } from '../../content/communityContent';
-import type { StructuredData } from '../../hooks/useDocumentMeta';
-import { communityPath } from '../routing';
+import { pages, processNote } from '../../content/communityContent';
 import { useCommunityMeta } from '../useCommunityMeta';
-import PageHero from '../PageHero';
-import ProcessStepper from '../ProcessStepper';
-import CommunityCta from '../CommunityCta';
-import Icon from '../../components/Icon';
-import Reveal from '../../components/Reveal';
-
-const structuredData: StructuredData[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: 'How a web development project runs',
-    step: steps.map((step, index) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      name: step.title,
-      text: step.body,
-    })),
-  },
-];
+import { ClosingBand, PageTop } from '../Actions';
+import BuildTimeline from '../demos/BuildTimeline';
+import PathMap from '../demos/PathMap';
+import ReadyList from '../demos/ReadyList';
 
 export default function ProcessPage() {
-  useCommunityMeta('process', structuredData);
+  useCommunityMeta('process');
   useEffect(() => { trackEvent('community_page_view', { page: 'process' }); }, []);
 
   return (
     <>
-      <PageHero page="process" eyebrow="Process" />
-
-      <section className="section">
-        <div className="container">
-          <ProcessStepper />
-
-          <Reveal>
-            <p className="section-note community-note">{processNote}</p>
-          </Reveal>
-
-          <Reveal>
-            <p className="community-section-more">
-              <a
-                className="community-more-link"
-                href={`${config.siteUrl}${config.roadmapRoute}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('roadmap_link_click', { placement: 'community_process' })}
-              >
-                Every stage explained in full detail
-                <Icon name="arrow-right" size={16} />
-              </a>
-            </p>
-          </Reveal>
+      <PageTop heading={pages.process.heading} lead="Scroll, and watch a website come together. You know what is happening at each stage, and what is needed from you before it moves on." />
+      <BuildTimeline />
+      <ReadyList />
+      <PathMap />
+      <section className="n-sec n-more">
+        <div className="n-w">
+          <h2>How long does it take?</h2>
+          <p>{processNote}</p>
         </div>
       </section>
-
-      <CommunityCta
-        heading="Start at stage one"
-        body="Discovery costs nothing and commits you to nothing. It exists so both sides can tell whether the project is worth doing."
+      <ClosingBand
         page="process"
-      >
-        <Link className="btn btn-outline btn-lg" to={communityPath('contact')}>Contact</Link>
-      </CommunityCta>
+        heading="Ready for stage one?"
+        body="It is only a conversation. Tell us what the business does and what is not working today."
+      />
     </>
   );
 }
