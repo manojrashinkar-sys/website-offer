@@ -664,20 +664,21 @@ export async function renderCard({
     ctx.fillText(from.trim(), w / 2, y)
     y -= fromSize + 30
   } else if (c.from) {
-    /* Site copy only (not in the original kit): an optional word before the
-       name, "From", in plain ink so it stands apart from the foil. */
-    const label = c.fromLabel ? `${c.fromLabel} ` : ''
-    const size = fitText(ctx, label + c.from, w - PAD * 2, 48, disp)
+    const size = fitText(ctx, c.from, w - PAD * 2, 48, disp)
     ctx.font = disp(size)
-    const labelW = ctx.measureText(label).width
-    const left = (w - labelW - ctx.measureText(c.from).width) / 2
-    ctx.textAlign = 'left'
-    ctx.fillStyle = TEXT
-    ctx.fillText(label, left, y)
     ctx.fillStyle = metal(y - size, y + 8)
-    ctx.fillText(c.from, left + labelW, y)
-    ctx.textAlign = 'center'
-    y -= size + 24
+    ctx.fillText(c.from, w / 2, y)
+    y -= size + 14
+    /* Site copy only (not in the original kit): an optional word above the
+       name, "From", in plain ink so it stands apart from the foil. */
+    if (c.fromLabel) {
+      ctx.font = disp(38)
+      ctx.fillStyle = TEXT
+      ctx.fillText(c.fromLabel, w / 2, y)
+      y -= 38 + 22
+    } else {
+      y -= 10
+    }
   }
 
   if (logo) {

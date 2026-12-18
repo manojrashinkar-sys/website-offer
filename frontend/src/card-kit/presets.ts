@@ -5,7 +5,7 @@
 export type Lang = 'en' | 'mr' | 'hi';
 
 const copy = (en: string, mr: string, hi: string) => {
-  const line = (greet: string, scan: string, fromLabel: string) => ({ greet, fromLabel, from: 'Web Services by Manoj Rashinkar Venture', credit: 'Made with Web Services', scan });
+  const line = (greet: string, scan: string, fromLabel: string) => ({ greet, fromLabel, from: 'Web Services - Manoj Rashinkar Venture', credit: 'Made with Web Services', scan });
   return { en: line(en, 'SCAN TO VISIT', 'From'), mr: line(mr, 'स्कॅन करा', 'शुभेच्छुक'), hi: line(hi, 'स्कैन करें', 'शुभेच्छुक') };
 };
 

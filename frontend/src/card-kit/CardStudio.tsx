@@ -121,13 +121,13 @@ export default function CardStudio({ placement }: { placement: string }) {
             onPointerMove={onMove} onPointerUp={drop} onPointerCancel={drop}
           />
           <input ref={file} type="file" accept="image/*" hidden onChange={pick} aria-label="Photo for the card" />
-          <button type="button" className={photo ? 'ck-btn alt' : 'ck-btn'} onClick={() => file.current?.click()}>{photo ? 'Change photo' : 'Choose a photo'}</button>
           {photo && (
             <label className="ck-zoom">
               <span>Zoom. Drag the photo to move it.</span>
               <input type="range" min="1" max="3" step="0.01" value={crop.zoom} onChange={(e) => setCrop((now) => ({ ...now, zoom: Number(e.target.value) }))} />
             </label>
           )}
+          <button type="button" className={photo ? 'ck-btn alt' : 'ck-btn'} onClick={() => file.current?.click()}>{photo ? 'Change photo' : 'Choose a photo'}</button>
         </div>
 
         <div className="ck-form">

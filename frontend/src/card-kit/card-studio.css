@@ -37,3 +37,8 @@
   .ck-grid { grid-template-columns: auto minmax(0, 1fr); gap: 1.8rem; }
   .ck-view canvas { max-height: 470px; }
 }
+/* On a phone the card is what is being edited, so it fills most of the screen,
+   with the zoom slider still in view under it. */
+@media (max-width: 640px) {
+  .ck-view canvas { max-height: min(62vh, 560px); max-height: min(62svh, 560px); }
+}
