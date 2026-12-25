@@ -14,7 +14,7 @@ const CHECKS = [
   { path: '/', name: 'Home', must: ['What is inside a good website', 'From rough idea to finished website', 'See your business as a website', 'Follow one customer', 'Websites we have built', 'Check it now', 'Make a photo card', 'Yojit Enterprises', 'RB Ads'] },
   { path: '/about', name: 'About', must: ['About Web Services', 'Why we do this', 'Ownership, not dependency', 'Navi Mumbai'] },
   { path: '/services', name: 'Services', must: ['What we build', 'Business websites', 'Social and messaging integration', 'Who it suits', 'Worth knowing'] },
-  { path: '/work', name: 'Work', must: ['Our work', 'Yojit Enterprises', 'manojrashinkar.com/yojit-enterprises', 'Shri Dhanwantari Chashmawala', 'dhanwantarichashmawala-euep.vercel.app', 'Awaiting client permission'] },
+  { path: '/work', name: 'Work', must: ['Our work', 'Yojit Enterprises', 'www.yojitenterprises.co.in', 'Shri Dhanwantari Chashmawala', 'dhanwantarichashmawala-euep.vercel.app', 'Awaiting client permission'] },
   { path: '/plan', name: 'Plan', must: ['Plan your website', 'Business profile website', 'What it costs', 'What your quotation covers', 'What other companies charge', 'Questions, answered'] },
   { path: '/process', name: 'Process', must: ['How a project runs', 'Discovery', 'Launch and handover', 'What you provide', 'What you get', 'What do you already have?', 'What happens when someone opens it'] },
   { path: '/contact', name: 'Contact', must: ['Start a conversation', 'What to expect', 'Reach us directly'] },

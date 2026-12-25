@@ -1106,7 +1106,7 @@ const K: Knowledge = {
       "id": "portfolio-examples",
       "category": "Portfolio",
       "question": "Can I see your portfolio or examples of your work?",
-      "answer": "Yes. We publish client work only where we hold that client's consent, so our public references reflect permission rather than volume. Four are shareable at the moment:\n\n• Yojit Enterprises — dairy processing equipment manufacturer, Nashik: https://manojrashinkar.com/yojit-enterprises\n• RB Ads — advertising agency, Shrirampur: https://rbads.in\n• Shri Dhanwantari Chashmawala — optical shop, Songaon Satral: https://dhanwantarichashmawala-euep.vercel.app\n• Om Kale Photography — Ahilyanagar, written entirely in Marathi: https://omkale-undertesting.manojrashinkar.com\n\nThe last of those is still in review and will move to its own domain, so please look at it as work in progress rather than a finished site.",
+      "answer": "Yes. We publish client work only where we hold that client's consent, so our public references reflect permission rather than volume. Four are shareable at the moment:\n\n• Yojit Enterprises — dairy processing equipment manufacturer, Nashik: https://www.yojitenterprises.co.in/\n• RB Ads — advertising agency, Shrirampur: https://rbads.in\n• Shri Dhanwantari Chashmawala — optical shop, Songaon Satral: https://dhanwantarichashmawala-euep.vercel.app\n• Om Kale Photography — Ahilyanagar, written entirely in Marathi: https://omkale-undertesting.manojrashinkar.com\n\nThe last of those is still in review and will move to its own domain, so please look at it as work in progress rather than a finished site.",
       "keywords": [
         "portfolio",
         "examples",
@@ -1135,7 +1135,7 @@ const K: Knowledge = {
       "id": "portfolio-count",
       "category": "Portfolio",
       "question": "How many websites have you developed?",
-      "answer": "We do not publish a count of websites developed — a number nobody can verify is worth very little, and we would rather you assessed the work itself. Four projects are shareable at the moment: https://manojrashinkar.com/yojit-enterprises (dairy equipment manufacturer, Nashik), https://rbads.in (advertising agency, Shrirampur), https://dhanwantarichashmawala-euep.vercel.app (optical shop, Songaon Satral) and https://omkale-undertesting.manojrashinkar.com (photography, Ahilyanagar — still in review, and the address will change). Others have been delivered but are not published, because those clients have not agreed to it.",
+      "answer": "We do not publish a count of websites developed — a number nobody can verify is worth very little, and we would rather you assessed the work itself. Four projects are shareable at the moment: https://www.yojitenterprises.co.in/ (dairy equipment manufacturer, Nashik), https://rbads.in (advertising agency, Shrirampur), https://dhanwantarichashmawala-euep.vercel.app (optical shop, Songaon Satral) and https://omkale-undertesting.manojrashinkar.com (photography, Ahilyanagar — still in review, and the address will change). Others have been delivered but are not published, because those clients have not agreed to it.",
       "keywords": [
         "how many",
         "websites developed",
@@ -2214,7 +2214,7 @@ const K: Knowledge = {
     "publicProjects": [
       {
         "name": "Yojit Enterprises",
-        "url": "https://manojrashinkar.com/yojit-enterprises",
+        "url": "https://www.yojitenterprises.co.in/",
         "sector": "Dairy processing equipment manufacturer, Nashik",
         "type": "Manufacturer website",
         "permission": "granted",
@@ -2249,8 +2249,8 @@ const K: Knowledge = {
         "note": "Still in review and on a preview address, not yet on the client's own domain. Describe it as in review rather than delivered, and say the address will change. A reference for a site written entirely in Marathi."
       }
     ],
-    "portfolioMessage": "We publish client work only where we hold that client's consent, so our public references reflect permission rather than volume. Four are shareable at the moment: Yojit Enterprises, a dairy processing equipment manufacturer in Nashik, at https://manojrashinkar.com/yojit-enterprises ; RB Ads, an advertising agency in Shrirampur, at https://rbads.in ; Shri Dhanwantari Chashmawala, an optical shop in Songaon Satral, at https://dhanwantarichashmawala-euep.vercel.app ; and Om Kale Photography in Ahilyanagar, written entirely in Marathi, at https://omkale-undertesting.manojrashinkar.com — that last one is still in review and will move to its own domain, so please look at it as work in progress rather than a finished site.",
-    "countAnswer": "We do not publish a project count. An unverifiable figure carries little weight, and we would rather you assessed the work itself. Four projects are shareable at the moment: https://manojrashinkar.com/yojit-enterprises (dairy equipment manufacturer, Nashik), https://rbads.in (advertising agency, Shrirampur), https://dhanwantarichashmawala-euep.vercel.app (optical shop, Songaon Satral), and https://omkale-undertesting.manojrashinkar.com (photography, Ahilyanagar — in review, and the address will change). Others exist but are not published, because those clients have not agreed.",
+    "portfolioMessage": "We publish client work only where we hold that client's consent, so our public references reflect permission rather than volume. Four are shareable at the moment: Yojit Enterprises, a dairy processing equipment manufacturer in Nashik, at https://www.yojitenterprises.co.in/ ; RB Ads, an advertising agency in Shrirampur, at https://rbads.in ; Shri Dhanwantari Chashmawala, an optical shop in Songaon Satral, at https://dhanwantarichashmawala-euep.vercel.app ; and Om Kale Photography in Ahilyanagar, written entirely in Marathi, at https://omkale-undertesting.manojrashinkar.com — that last one is still in review and will move to its own domain, so please look at it as work in progress rather than a finished site.",
+    "countAnswer": "We do not publish a project count. An unverifiable figure carries little weight, and we would rather you assessed the work itself. Four projects are shareable at the moment: https://www.yojitenterprises.co.in/ (dairy equipment manufacturer, Nashik), https://rbads.in (advertising agency, Shrirampur), https://dhanwantarichashmawala-euep.vercel.app (optical shop, Songaon Satral), and https://omkale-undertesting.manojrashinkar.com (photography, Ahilyanagar — in review, and the address will change). Others exist but are not published, because those clients have not agreed.",
     "status": "verified",
     "maintenanceNote": "Add a project here only once that client has agreed to have it shown publicly. Set status to 'in_review' for anything not yet on its own domain, and say so in the note — an unfinished site judged as a finished one is the worst outcome. Keep this file in step with the work array in src/content/communityContent.ts. Leave verifiedPublicProjectCount as null unless there is an approved figure."
   },

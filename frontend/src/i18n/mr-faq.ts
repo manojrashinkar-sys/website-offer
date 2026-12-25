@@ -273,11 +273,11 @@ export const answers: Record<string, [string, string]> = {
   ],
   'portfolio-examples': [
     'तुमची केलेली कामं पाहता येतील का?',
-    'हो. क्लायंटची परवानगी असेल तेवढंच काम आम्ही दाखवतो. सध्या चार दाखवता येतात:\n\n• Yojit Enterprises, डेअरी मशिनरी बनवणारी कंपनी, नाशिक: https://manojrashinkar.com/yojit-enterprises\n• RB Ads, जाहिरात एजन्सी, श्रीरामपूर: https://rbads.in\n• श्री धन्वंतरी चष्मावाला, चष्म्याचं दुकान, सोनगाव सात्रळ: https://dhanwantarichashmawala-euep.vercel.app\n• ओम काळे फोटोग्राफी, अहिल्यानगर, पूर्णपणे मराठीत: https://omkale-undertesting.manojrashinkar.com\n\nशेवटच्या साइटची तपासणी अजून सुरू आहे आणि ती स्वतःच्या डोमेनवर जाणार आहे, म्हणून ती पूर्ण झालेली समजू नका.',
+    'हो. क्लायंटची परवानगी असेल तेवढंच काम आम्ही दाखवतो. सध्या चार दाखवता येतात:\n\n• Yojit Enterprises, डेअरी मशिनरी बनवणारी कंपनी, नाशिक: https://www.yojitenterprises.co.in/\n• RB Ads, जाहिरात एजन्सी, श्रीरामपूर: https://rbads.in\n• श्री धन्वंतरी चष्मावाला, चष्म्याचं दुकान, सोनगाव सात्रळ: https://dhanwantarichashmawala-euep.vercel.app\n• ओम काळे फोटोग्राफी, अहिल्यानगर, पूर्णपणे मराठीत: https://omkale-undertesting.manojrashinkar.com\n\nशेवटच्या साइटची तपासणी अजून सुरू आहे आणि ती स्वतःच्या डोमेनवर जाणार आहे, म्हणून ती पूर्ण झालेली समजू नका.',
   ],
   'portfolio-count': [
     'आतापर्यंत किती वेबसाइट बनवल्या?',
-    'आम्ही आकडा सांगत नाही, कारण जो पडताळता येत नाही त्या आकड्याला फारसा अर्थ नसतो. त्यापेक्षा काम पाहा. सध्या चार दाखवता येतात: https://manojrashinkar.com/yojit-enterprises (डेअरी मशिनरी, नाशिक), https://rbads.in (जाहिरात एजन्सी, श्रीरामपूर), https://dhanwantarichashmawala-euep.vercel.app (चष्म्याचं दुकान, सोनगाव सात्रळ) आणि https://omkale-undertesting.manojrashinkar.com (फोटोग्राफी, अहिल्यानगर, तपासणी सुरू आहे आणि पत्ता बदलेल). इतरही कामं झाली आहेत, पण त्या क्लायंटनी दाखवायला परवानगी दिलेली नाही.',
+    'आम्ही आकडा सांगत नाही, कारण जो पडताळता येत नाही त्या आकड्याला फारसा अर्थ नसतो. त्यापेक्षा काम पाहा. सध्या चार दाखवता येतात: https://www.yojitenterprises.co.in/ (डेअरी मशिनरी, नाशिक), https://rbads.in (जाहिरात एजन्सी, श्रीरामपूर), https://dhanwantarichashmawala-euep.vercel.app (चष्म्याचं दुकान, सोनगाव सात्रळ) आणि https://omkale-undertesting.manojrashinkar.com (फोटोग्राफी, अहिल्यानगर, तपासणी सुरू आहे आणि पत्ता बदलेल). इतरही कामं झाली आहेत, पण त्या क्लायंटनी दाखवायला परवानगी दिलेली नाही.',
   ],
   'about-developer': [
     'माझी वेबसाइट नक्की कोण बनवणार?',

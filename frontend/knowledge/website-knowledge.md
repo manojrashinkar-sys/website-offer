@@ -391,7 +391,7 @@ client's permission.** The showcase therefore grows one project at a time.
 Permitted so far:
 
 - **Yojit Enterprises** — dairy processing equipment manufacturer, Nashik.
-  <https://manojrashinkar.com/yojit-enterprises>. Permission granted. Useful as
+  <https://www.yojitenterprises.co.in/>. Permission granted. Useful as
   a live example of design, layout and presentation for a manufacturing client.
 
 Asked *how many websites have you developed*, the answer is that no count is
@@ -418,7 +418,7 @@ Approved response while under development:
 > Our full showcase is still being prepared, because we do not publish client
 > work without that client's permission — it grows as each one agrees. One has
 > agreed so far: Yojit Enterprises, a dairy processing equipment manufacturer in
-> Nashik, at <https://manojrashinkar.com/yojit-enterprises>. Have a look and
+> Nashik, at <https://www.yojitenterprises.co.in/>. Have a look and
 > judge the design, layout and presentation for yourself.
 
 ---

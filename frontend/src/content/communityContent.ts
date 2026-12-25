@@ -142,7 +142,7 @@ export const work: WorkItem[] = [
     alt: 'Yojit Enterprises home page, introducing the dairy processing equipment business',
     sector: 'Dairy processing equipment manufacturer, Nashik',
     type: 'Manufacturer website',
-    url: 'https://manojrashinkar.com/yojit-enterprises',
+    url: 'https://www.yojitenterprises.co.in/',
     highlights: [
       'Product range presented for technical buyers',
       'Built mobile-first for on-site browsing',
